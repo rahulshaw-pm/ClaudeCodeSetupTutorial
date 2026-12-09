@@ -4,6 +4,8 @@ A step-by-step setup guide that gets product managers ready to build with Claude
 
 **Live guide:** https://rahulshaw-pm.github.io/ClaudeCodeSetupTutorial/
 
+[![PM Insights Claude Code setup guide](screenshot.png)](https://rahulshaw-pm.github.io/ClaudeCodeSetupTutorial/)
+
 ## What it covers
 
 **Claude Code**
