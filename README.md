@@ -2,9 +2,11 @@
 
 A step-by-step setup guide that gets product managers ready to build with Claude Code, GitHub and Vercel in about 20 minutes.
 
-**Live guide:** https://rahulshaw-pm.github.io/ClaudeCodeSetupTutorial/
+**Live guide:** https://claude-code-setup-tutorial.vercel.app
 
-[![PM Insights Claude Code setup guide](screenshot.png)](https://rahulshaw-pm.github.io/ClaudeCodeSetupTutorial/)
+Also on GitHub Pages: https://rahulshaw-pm.github.io/ClaudeCodeSetupTutorial/
+
+[![PM Insights Claude Code setup guide](screenshot.png)](https://claude-code-setup-tutorial.vercel.app)
 
 ## What it covers
 
