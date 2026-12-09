@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Insights Claude Code Setup Guide</title>
+<meta name="claude:search" content="A Claude Code setup guide and onboarding checklist for PM Insights that walks through installing Claude Code, signing in, setting up Git and the GitHub CLI, and creating a Vercel account. It has Mac and Windows tabs, copyable commands and prompts, and tick boxes to track progress. Similar to a developer setup guide or getting-started checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact onboarding guide for PMs
+   IDEA a printed pre-flight checklist: numbered stations you tick off one by one
+   PICTURE the checklist itself, with a progress track filling as boxes are ticked
+   COLOUR white and black, one mint field #b8f5d0 for the header and progress; night black with mint ink
+   TYPE Space Grotesk 700 for headings + Inter for text and code labels
+   LAYOUT laptop: mint header band with title left, progress dial right; steps in one column with a sticky section index; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0c);--ink:light-dark(#111312,#eef3f0);--mute:light-dark(#5b625e,#9aa39e);--mint:light-dark(#b8f5d0,#b8f5d0);--field:light-dark(#b8f5d0,#121a16);--fieldink:light-dark(#0d1a13,#b8f5d0);--line:light-dark(#e3e7e5,#262b29);--code:light-dark(#f4f6f5,#151817);--acc:light-dark(#0a7a45,#7ee6a9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header{background:var(--field);color:var(--fieldink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px "Space Grotesk",sans-serif;margin-bottom:20px}
+.brand img{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--fieldink) 15%,transparent)}
+h1{font-size:clamp(32px,5vw,52px);text-wrap:balance;max-width:14ch}
+.lede{max-width:60ch;margin:16px 0 0;font-size:17px}
+.dial{width:168px;height:168px;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 40px "Space Grotesk",sans-serif}
+.dial .n small{font:500 14px Inter,sans-serif;opacity:.8}
+.os{display:inline-flex;gap:4px;padding:4px;margin-top:24px;border-radius:12px;background:color-mix(in srgb,var(--fieldink) 10%,transparent)}
+.os button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:9px;background:transparent;color:inherit;cursor:pointer}
+.os button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.os button:focus-visible,.copy:focus-visible,.tick:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main .wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:24px;align-self:start;display:grid;gap:4px;font-size:15px}
+nav a{color:var(--mute);text-decoration:none;padding:6px 0;border-left:2px solid var(--line);padding-left:12px}
+nav a.done{color:var(--acc);border-color:var(--acc)}
+section{margin-bottom:48px}
+section>h2{font-size:28px;margin-bottom:8px}
+section>p.sub{color:var(--mute);margin:0 0 20px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Space Grotesk",sans-serif;cursor:pointer;display:grid;place-items:center}
+.step.on .tick{background:var(--mint);border-color:var(--mint);color:#0d1a13}
+.step h3{font-size:20px;margin:10px 0 6px}
+.step p{margin:6px 0}
+.step.on h3{color:var(--mute)}
+.cmd{display:flex;align-items:stretch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--code);overflow:hidden}
+.cmd pre{flex:1;margin:0;padding:12px 14px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{flex:none;min-width:72px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:color-mix(in srgb,var(--mint) 40%,transparent)}
+.alt{font-size:14px;color:var(--mute)}
+.note{margin:10px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--mint) 30%,transparent);font-size:15px}
+a{color:var(--acc)}
+[data-os]{display:none}
+body.mac [data-os=mac],body.win [data-os=win]{display:block}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+@media(max-width:760px){main .wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.dial{width:120px;height:120px;order:-1}.dial .n{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.dial circle.p{transition:stroke-dashoffset .5s ease}}
+</style>
+</head>
+<body class="mac">
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <div class="brand"><img src="data:image/png;base64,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" alt="" width="56" height="56"><span>PM Insights</span></div>
+   <h1>Set up Claude Code and GitHub</h1>
+   <p class="lede">About 20 minutes. Work through each step, tick it off, and you'll be ready for the first session with Claude Code, GitHub and Vercel working.</p>
+   <div class="os" role="group" aria-label="Your computer">
+    <button id="os-mac" aria-pressed="true">Mac</button>
+    <button id="os-win" aria-pressed="false">Windows</button>
+   </div>
+  </div>
+  <div class="dial" aria-live="polite">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"/><circle class="p" cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
+   <div class="n"><span id="count">0</span><small id="of">of 0 done</small></div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <nav id="nav"><a href="#claude">Claude Code</a><a href="#github">GitHub</a><a href="#vercel">Vercel</a><a href="#help">If you're stuck</a></nav>
+  <div>
+   <section id="claude">
+    <h2>Claude Code</h2>
+    <p class="sub">Install it, sign in, and run your first prompt.</p>
+
+    <div class="step"><button class="tick" id="t-install" aria-pressed="false">1</button><div>
+     <h3>Install Claude Code</h3>
+     <div data-os="mac"><p>Homebrew is the easiest way. Open Terminal and run:</p>
+      <div class="cmd"><pre>brew install --cask claude-code</pre><button class="copy">Copy</button></div>
+      <p class="alt">No Homebrew? Get it at <a href="https://brew.sh">brew.sh</a>, or use the direct installer:</p>
+      <div class="cmd"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre><button class="copy">Copy</button></div></div>
+     <div data-os="win"><p>Open PowerShell and run:</p>
+      <div class="cmd"><pre>winget install Anthropic.ClaudeCode</pre><button class="copy">Copy</button></div>
+      <p class="alt">If winget is missing, install <a href="https://apps.microsoft.com/detail/9nblggh4nns1">App Installer</a> from the Microsoft Store, or use the direct installer:</p>
+      <div class="cmd"><pre>irm https://claude.ai/install.ps1 | iex</pre><button class="copy">Copy</button></div></div>
+    </div></div>
+
+    <div class="step"><button class="tick" id="t-path" aria-pressed="false">2</button><div>
+     <h3>Check it runs</h3>
+     <p>Close the terminal completely, open a new one, then run:</p>
+     <div class="cmd"><pre>claude --version</pre><button class="copy">Copy</button></div>
+     <p class="alt">"Command not found"? Add it to your PATH:</p>
+     <div data-os="mac"><div class="cmd"><pre>echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc</pre><button class="copy">Copy</button></div></div>
+     <div data-os="win"><div class="cmd"><pre>[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path","User") + ";$env:USERPROFILE\.local\bin", "User")</pre><button class="copy">Copy</button></div><p class="alt">Then close and reopen PowerShell.</p></div>
+    </div></div>
+
+    <div class="step"><button class="tick" id="t-login" aria-pressed="false">3</button><div>
+     <h3>Sign in</h3>
+     <p>Start Claude Code and choose <b>Log in with your Claude account</b> when asked.</p>
+     <div class="cmd"><pre>claude</pre><button class="copy">Copy</button></div>
+     <div class="note">Use your own Claude account, or the login your PM Insights organiser gives you. A code or magic link arrives by email; follow it to finish signing in.</div>
+    </div></div>
+
+    <div class="step"><button class="tick" id="t-first" aria-pressed="false">4</button><div>
+     <h3>Run your first prompt</h3>
+     <p>Paste this into Claude Code and press Enter:</p>
+     <div class="cmd"><pre>Hi Claude! Tell me which folder I'm in, list what's here, and give me three ways you could help a product manager this week.</pre><button class="copy">Copy</button></div>
+    </div></div>
+   </section>
+
+   <section id="github">
+    <h2>GitHub</h2>
+    <p class="sub">Your personal account is where your projects will live.</p>
+
+    <div class="step"><button class="tick" id="t-gh-acct" aria-pressed="false">5</button><div>
+     <h3>Create a GitHub account</h3>
+     <p>Sign up at <a href="https://github.com/signup">github.com/signup</a> with your personal email. Skip this if you already have one.</p>
+    </div></div>
+
+    <div class="step"><button class="tick" id="t-gh-cli" aria-pressed="false">6</button><div>
+     <h3>Install Git and the GitHub CLI</h3>
+     <div data-os="mac"><div class="cmd"><pre>brew install git gh</pre><button class="copy">Copy</button></div><p class="alt">Or download from <a href="https://cli.github.com">cli.github.com</a>.</p></div>
+     <div data-os="win"><div class="cmd"><pre>winget install --id Git.Git -e
+winget install --id GitHub.cli -e</pre><button class="copy">Copy</button></div><p class="alt">Or download <a href="https://git-scm.com/download/win">Git</a> and the <a href="https://cli.github.com">GitHub CLI</a>. Reopen PowerShell afterwards.</p></div>
+     <p class="alt">Prefer to let Claude do it? Paste this into Claude Code:</p>
+     <div class="cmd"><pre>Install Git and the GitHub CLI using the right method for my computer, check both work, then start gh auth login for me.</pre><button class="copy">Copy</button></div>
+    </div></div>
+
+    <div class="step"><button class="tick" id="t-gh-auth" aria-pressed="false">7</button><div>
+     <h3>Sign in to GitHub</h3>
+     <div class="cmd"><pre>gh auth login</pre><button class="copy">Copy</button></div>
+     <p>Choose <b>GitHub.com</b>, then <b>HTTPS</b>, <b>Yes</b> to authenticate Git, and <b>Login with a web browser</b>. Then confirm:</p>
+     <div class="cmd"><pre>gh auth status</pre><button class="copy">Copy</button></div>
+    </div></div>
+
+    <div class="step"><button class="tick" id="t-gh-check" aria-pressed="false">8</button><div>
+     <h3>Ask Claude to check</h3>
+     <div class="cmd"><pre>Check that Git and the GitHub CLI are installed, show their versions, and confirm I'm signed in to GitHub.</pre><button class="copy">Copy</button></div>
+    </div></div>
+   </section>
+
+   <section id="vercel">
+    <h2>Vercel</h2>
+    <p class="sub">Where the things you build go live.</p>
+    <div class="step"><button class="tick" id="t-vercel" aria-pressed="false">9</button><div>
+     <h3>Create a Vercel account</h3>
+     <p>Go to <a href="https://vercel.com/signup">vercel.com/signup</a>, pick the free <b>Hobby</b> plan, and choose <b>Continue with GitHub</b> using your personal GitHub account.</p>
+    </div></div>
+   </section>
+
+   <section id="help">
+    <h2>If you're stuck</h2>
+    <p>Run the built-in health check and share the output with the PM Insights team:</p>
+    <div class="cmd"><pre>claude doctor</pre><button class="copy">Copy</button></div>
+    <p>The official guide is at <a href="https://code.claude.com/docs/en/setup">code.claude.com/docs/en/setup</a>. Still stuck? Ask the team for a quick 1:1 call.</p>
+   </section>
+  </div>
+ </div>
+</main>
+<footer class="band"><div class="wrap">PM Insights Claude Code setup guide by Rahul Shaw</div></footer>
+
+<script>
+{
+const KEY='pmi-setup';
+let st={os:'mac',done:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const steps=[...document.querySelectorAll('.step')];
+const ring=document.querySelector('.dial circle.p');
+const render=()=>{
+ document.body.className=st.os;
+ document.getElementById('os-mac').setAttribute('aria-pressed',st.os==='mac');
+ document.getElementById('os-win').setAttribute('aria-pressed',st.os==='win');
+ let n=0;
+ steps.forEach(s=>{const b=s.querySelector('.tick');const on=!!st.done[b.id];if(on)n++;s.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓':b.dataset.n});
+ document.getElementById('count').textContent=n;
+ document.getElementById('of').textContent='of '+steps.length+' done';
+ ring.style.strokeDashoffset=276.5*(1-n/steps.length);
+ document.querySelectorAll('nav a').forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));const ts=[...sec.querySelectorAll('.tick')];a.classList.toggle('done',ts.length>0&&ts.every(t=>st.done[t.id]))});
+};
+steps.forEach(s=>{const b=s.querySelector('.tick');b.dataset.n=b.textContent;b.addEventListener('click',()=>{st.done[b.id]=!st.done[b.id];save();render()})});
+document.getElementById('os-mac').addEventListener('click',()=>{st.os='mac';save();render()});
+document.getElementById('os-win').addEventListener('click',()=>{st.os='win';save();render()});
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ const t=btn.previousElementSibling.textContent;
+ try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(btn.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Selected'}
+ setTimeout(()=>btn.textContent='Copy',1600);
+}));
+render();
+}
+</script>
+</body>
+</html>
